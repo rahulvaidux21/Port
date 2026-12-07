@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Mail } from "lucide-react";
 import { socialLinks } from "@/lib/data";
+import { RevealLink } from "@/components/RevealTransition";
 
 /** Custom vector for the "still being written" empty state — a clipboard
     mid-survey (two questions answered, one still being sketched) with a
@@ -154,13 +154,13 @@ export function ComingSoon({
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link
+        <RevealLink
           href="/#work"
           className="inline-flex items-center gap-2 rounded-lg border border-accent-border bg-accent px-5 py-3 font-sans text-sm font-medium text-accent-foreground shadow-[0_5px_30px_5px_rgba(0,85,254,0.32)] transition-opacity hover:opacity-90"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} />
           Back to Work
-        </Link>
+        </RevealLink>
         <a
           href={email}
           className="inline-flex items-center gap-2 rounded-lg border border-hairline/[0.16] px-5 py-3 font-sans text-sm font-medium text-text-primary transition-colors hover:bg-surface"

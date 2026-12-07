@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { caveat, dmSans, instrumentSerif, piazzolla } from "./fonts/fonts";
 import { meta } from "@/lib/data";
+import { RevealTransition } from "@/components/RevealTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,7 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <RevealTransition />
+      </body>
     </html>
   );
 }

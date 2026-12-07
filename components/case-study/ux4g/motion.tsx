@@ -138,7 +138,11 @@ export function Move({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const mm = gsap.matchMedia();
+    let mm: gsap.MatchMedia | undefined;
+    // Set up only as the section gets near. Creating every trigger at once
+    // blocked the page for long enough to stall the navigation into it.
+    const setUp = () => {
+    mm = gsap.matchMedia();
     mm.add(
       { ok: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 768px)" },
       (context) => {
@@ -160,16 +164,7 @@ export function Move({
           return;
         }
         if (fx === "bento") {
-          gsap.from(targets, {
-            x: (i: number) => [-160, 0, -160, 160][i % 4] * k,
-            y: (i: number) => [-90, -140, 140, 90][i % 4] * k,
-            scale: 0.85,
-            opacity: 0,
-            duration: 1.1,
-            stagger: 0.1,
-            ease: "expo.out",
-          });
-          // Percent offsets, so the drift never fights the entrance's x/y.
+          // No entrance: the board arrives with the page, then drifts apart.
           gsap.to(targets, {
             xPercent: (i: number) => [-5, 0, -5, 6][i % 4] * k,
             yPercent: (i: number) => [-6, -9, 6, 0][i % 4] * k,
@@ -207,7 +202,20 @@ export function Move({
         else play(targets, el);
       }
     );
-    return () => mm.revert();
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setUp();
+      },
+      { rootMargin: "100% 0px" }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      mm?.revert();
+    };
   }, [fx, select, solo, load, end]);
 
   return createElement(as, { ref, className, style }, children);
@@ -255,9 +263,17 @@ export function PageProgress() {
 
   useEffect(() => {
     let timer = 0;
+    // Re-measuring the whole page is expensive: never during a page reveal.
+    const refresh = () => {
+      if ("reveal" in document.documentElement.dataset) {
+        timer = window.setTimeout(refresh, 200);
+      } else {
+        ScrollTrigger.refresh();
+      }
+    };
     const ro = new ResizeObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      timer = window.setTimeout(refresh, 200);
     });
     ro.observe(document.body);
     return () => {

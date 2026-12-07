@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { SectionLink } from "@/components/RevealTransition";
 import { socialLinks, footerCopy, hero } from "@/lib/data";
 import { SocialIcon } from "@/components/SocialIcon";
 import { useRevealOnScroll } from "@/lib/motion";
@@ -62,13 +63,13 @@ export function Footer() {
             <p className="font-sans text-xs uppercase tracking-widest text-text-primary/[0.88]">Links</p>
             <div className="flex flex-col items-start gap-4 md:items-end">
               {footerCopy.links.map((link) => (
-                <a
+                <SectionLink
                   key={link.label}
                   href={link.href}
                   className="font-sans text-sm text-text-primary/[0.64] transition-colors hover:text-text-primary"
                 >
                   {link.label}
-                </a>
+                </SectionLink>
               ))}
             </div>
           </div>
