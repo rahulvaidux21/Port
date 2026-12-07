@@ -843,7 +843,8 @@ function GoalDoodle({ variant }: { variant: number }) {
     <svg
       aria-hidden
       viewBox="0 0 200 160"
-      className="pointer-events-none absolute bottom-0 right-0 h-[62%] w-auto opacity-80"
+      preserveAspectRatio="xMaxYMax meet"
+      className="pointer-events-none absolute -bottom-5 -right-5 h-[calc(100%+1.25rem)] w-[calc(100%-2rem)] opacity-80"
     >
       {variant === 0 && (
         <>
@@ -994,7 +995,7 @@ export function DesignGoals({
                 scale={0.92}
                 duration={0.9}
                 className={cn(
-                  "relative flex aspect-[1/0.92] flex-col overflow-hidden rounded-[24px] p-5 md:rounded-[28px]",
+                  "relative flex h-full min-h-[250px] flex-col overflow-hidden rounded-[24px] p-5 md:rounded-[28px]",
                   GOAL_FILLS[i % 4]
                 )}
               >
@@ -1007,10 +1008,13 @@ export function DesignGoals({
                 <p className="relative z-10 mt-3 text-[clamp(1.2rem,1.8vw,1.5rem)] font-medium leading-[1.2] tracking-[-0.015em]">
                   {g.title}
                 </p>
-                <GoalDoodle variant={i % 4} />
-                <span className="relative z-10 mt-auto grid h-10 w-10 place-items-center rounded-[10px] bg-[#0c0c0d] text-white">
-                  {g.icon}
-                </span>
+                {/* The doodle only gets the space under the title, so it never crosses the words. */}
+                <div className="relative mt-4 flex min-h-[96px] flex-1 items-end">
+                  <GoalDoodle variant={i % 4} />
+                  <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[#0c0c0d] text-white">
+                    {g.icon}
+                  </span>
+                </div>
               </Reveal>
             </div>
           ))}

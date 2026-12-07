@@ -296,7 +296,7 @@ export default function SurveySetuPage() {
                 { label: "Platforms", value: "Android · Web" },
                 {
                   label: "Outcome",
-                  value: "No rework · live in 3 months · 40+ lakh households",
+                  value: "No rework · live in 3 months · 10+ lakh surveys recorded",
                 },
               ]}
               features={[

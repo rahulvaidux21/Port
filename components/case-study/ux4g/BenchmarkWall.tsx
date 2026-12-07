@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Move } from "@/components/case-study/ux4g/motion";
 
 /** The wall of design systems we benchmarked, and the competitive
     analysis sheet that came out of it — cloned from the Figma frame
@@ -43,7 +44,7 @@ export function BenchmarkWall() {
           section is doing one job — showing how much ground we covered —
           and stacking would stretch that into a 2,600px scroll to say
           the same thing. The gutter tightens so the ratio still reads. */}
-      <div className="grid grid-cols-2 gap-1.5 sm:gap-3 lg:gap-5">
+      <Move fx="columns" className="grid grid-cols-2 gap-1.5 sm:gap-3 lg:gap-5">
         {TILES.map((tile) => (
           <Image
             key={tile.src}
@@ -55,7 +56,7 @@ export function BenchmarkWall() {
             className="h-auto w-full"
           />
         ))}
-      </div>
+      </Move>
       {/* Figma's fade runs the full height of the wall, not just the
           foot: transparent, 29% at the 90% mark, then solid. Driving it
           off --color-paper makes it exact in light and correct in dark,
@@ -77,7 +78,8 @@ export function BenchmarkWall() {
     it's a deliberately dark showcase panel, the way Figma draws it. */
 export function CompetitiveAnalysisSheet() {
   return (
-    <div className="overflow-hidden rounded-card bg-cs-slate py-[1.44%]">
+    <Move fx="tilt">
+<div className="overflow-hidden rounded-card bg-cs-slate py-[1.44%]">
       <Image
         src="/case-studies/ux4g/bench/sheet.jpg"
         alt="The competitive analysis sheet — 17 design systems scored on core components, pros, cons, and what UX4G should take from each"
@@ -87,5 +89,6 @@ export function CompetitiveAnalysisSheet() {
         className="h-auto w-full"
       />
     </div>
+</Move>
   );
 }

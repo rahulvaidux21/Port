@@ -32,6 +32,7 @@ import {
 } from "@/components/case-study/ux4g/sections";
 import { MoreCases } from "@/components/case-study/MoreCases";
 import { BackToWork } from "@/components/case-study/BackToWork";
+import { PageProgress } from "@/components/case-study/ux4g/motion";
 import { caseStudyDetails } from "@/lib/caseStudies";
 
 interface PageProps {
@@ -65,6 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <div className="relative overflow-x-clip bg-paper">
+      <PageProgress />
       <Navbar />
       {/* Note: the Figma MCP reports `"opsz" 14` on every text node, but
           Figma lays the text out at DM Sans's default optical size — forcing
