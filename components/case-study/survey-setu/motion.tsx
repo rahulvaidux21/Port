@@ -99,10 +99,10 @@ export function Reveal({
   );
 }
 
-/* ── Scroll-scrubbed headline ──────────────────────────────────────── */
+/* ── Word-by-word headline ─────────────────────────────────────────── */
 
 /** The two-tone headline ("plain **ink** plain"), word by word: each word
-    starts faint and reaches its own colour as the headline scrolls up the
+    starts faint and reaches its own colour once the headline is on
     screen — muted words stay muted, ink words land at full strength. A
     `tail` (the script bubble) rides with the last word, never wrapping
     onto a line of its own. */
@@ -127,9 +127,11 @@ export function ScrubText({
         { opacity: 0.14 },
         {
           opacity: 1,
-          stagger: 0.1,
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top 90%", end: "bottom 58%", scrub: 0.5 },
+          duration: 0.4,
+          // The whole headline lands within half a second, however long.
+          stagger: { amount: 0.5 },
+          ease: "power1.out",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
         }
       );
     }, el);
@@ -203,7 +205,7 @@ export function Parallax({
 
 /* ── Count-up ──────────────────────────────────────────────────────── */
 
-/** "40+ lakh" counts 0 → 40 then keeps its suffix. Values without a
+/** "10+ lakh" counts 0 → 10 then keeps its suffix. Values without a
     leading number (or zero) render as-is. */
 export function CountUp({ value, duration = 1.4 }: { value: string; duration?: number }) {
   const match = value.match(/^(\d+)(.*)$/);

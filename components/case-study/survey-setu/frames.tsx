@@ -139,8 +139,8 @@ export function Mockup({
   );
 }
 
-/** A photographed device scene. The Figma scenes are shot on a #444 canvas,
-    so the plate is the same grey and the baked-in shadows blend into it.
+/** A photographed device scene. The studio shots are cut out, so they sit on
+    the same surface as every other card, in both themes.
     `inner` marks the image for scroll effects that zoom it inside the plate. */
 export function Plate({
   src,
@@ -150,7 +150,7 @@ export function Plate({
   className,
   sizes = "(min-width: 1184px) 1120px, 96vw",
   fit = "cover",
-  bg = "#444444",
+  bg,
   position,
   priority,
   children,
@@ -168,7 +168,7 @@ export function Plate({
 }) {
   return (
     <div
-      className={cn("relative overflow-hidden rounded-plate", className)}
+      className={cn("relative overflow-hidden rounded-plate bg-sv-card", className)}
       style={{ backgroundColor: bg }}
     >
       <Image

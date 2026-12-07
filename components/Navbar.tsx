@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { hero, navItems, socialLinks } from "@/lib/data";
 import { useTheme } from "@/lib/useTheme";
+import { SectionLink } from "@/components/RevealTransition";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -50,13 +51,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
-            <a
+            <SectionLink
               key={item.href}
               href={item.href}
               className="rounded-lg px-4 py-3 font-sans text-sm uppercase tracking-wide text-text-primary/[0.88] transition-colors hover:text-text-primary"
             >
               {item.label}
-            </a>
+            </SectionLink>
           ))}
         </div>
 
@@ -95,14 +96,14 @@ export function Navbar() {
             {menuOpen && (
               <div className="absolute right-0 top-full mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-hairline/[0.08] bg-paper p-2 shadow-lg">
                 {navItems.map((item) => (
-                  <a
+                  <SectionLink
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     className="rounded-xl px-4 py-2 text-center font-sans text-sm text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
                   >
                     {item.label}
-                  </a>
+                  </SectionLink>
                 ))}
                 <a
                   href={email}

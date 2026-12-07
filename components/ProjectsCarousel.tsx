@@ -12,8 +12,8 @@ import { caseStudies, projectsSection } from "@/lib/data";
 import { caseStudySlugsWithDetail } from "@/lib/caseStudies";
 import { useRevealOnScroll } from "@/lib/motion";
 import { useInfiniteCarousel } from "@/lib/useInfiniteCarousel";
+import { RevealLink } from "@/components/RevealTransition";
 import { EDGE_LEFT, EDGE_MASK_LEFT, EDGE_MASK_RIGHT, EDGE_RIGHT } from "@/lib/gridEdge";
-import { LinkPending } from "@/components/LinkPending";
 import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/types";
 
@@ -64,16 +64,19 @@ function ProjectCard({ study }: { study: CaseStudy }) {
           </span>
         </div>
       </div>
-
-      {/* Inside the card, so the thing the user pressed is the thing that
-          responds. Only for cards that actually leave the page — the
-          fallback href is this same section, which resolves instantly. */}
-      {hasDetail && <LinkPending />}
     </div>
   );
 
-  return (
-    <Link href={hasDetail ? `/case-studies/${study.id}` : "/#work"} className="block">
+  // A press the reader can feel the moment they click.
+  const press = "block transition-transform duration-100 active:scale-[0.98]";
+
+  // Only cards that actually leave the page get the reveal.
+  return hasDetail ? (
+    <RevealLink href={`/case-studies/${study.id}`} className={press}>
+      {content}
+    </RevealLink>
+  ) : (
+    <Link href="/#work" className={press}>
       {content}
     </Link>
   );

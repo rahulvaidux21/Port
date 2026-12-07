@@ -336,3 +336,32 @@ html.lenis.lenis-stopped {
     transform: none;
   }
 }
+
+/* Page reveal (components/RevealTransition.tsx). The old page stays put
+   and dims slightly; the new one opens over it from the pressed point. */
+html[data-reveal]::view-transition-old(root),
+html[data-reveal]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+  animation-fill-mode: both;
+}
+html[data-reveal]::view-transition-old(root) {
+  animation-name: reveal-dim;
+}
+html[data-reveal]::view-transition-new(root) {
+  animation-name: reveal-open;
+}
+@keyframes reveal-dim {
+  to {
+    filter: brightness(0.45);
+  }
+}
+@keyframes reveal-open {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y));
+  }
+}

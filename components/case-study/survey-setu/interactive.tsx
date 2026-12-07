@@ -299,7 +299,7 @@ export function PinnedPhone({
       x={align === "left" ? -24 : 24}
       y={0}
       className={cn(
-        "grid max-w-[340px] grid-cols-[auto_1fr] gap-x-4 gap-y-1 transition-opacity duration-300 md:grid-cols-[auto_110px_1fr]",
+        "grid max-w-[340px] grid-cols-[auto_1fr] gap-x-4 gap-y-1 transition-opacity duration-300",
         active !== null && active !== i && "opacity-40"
       )}
     >
@@ -307,7 +307,7 @@ export function PinnedPhone({
         onMouseEnter={() => setActive(i)}
         onMouseLeave={() => setActive(null)}
         className={cn(
-          "row-span-2 grid h-6 w-6 place-items-center rounded-full text-xs font-semibold transition-colors duration-300 md:row-span-1",
+          "row-span-2 grid h-6 w-6 place-items-center rounded-full text-xs font-semibold transition-colors duration-300",
           active === i ? "bg-sv-forest text-white" : "bg-white/10 text-white/80"
         )}
       >
@@ -323,7 +323,7 @@ export function PinnedPhone({
       <span
         onMouseEnter={() => setActive(i)}
         onMouseLeave={() => setActive(null)}
-        className="col-start-2 text-sm leading-[1.5] text-white/65 md:col-start-auto md:text-[15px]"
+        className="col-start-2 text-sm leading-[1.5] text-white/65 md:text-[15px]"
       >
         {a.body}
       </span>

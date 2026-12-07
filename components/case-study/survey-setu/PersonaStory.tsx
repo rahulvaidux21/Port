@@ -61,7 +61,7 @@ export function PersonaStory({
   nodes: Node[];
   down: string;
   up: string;
-  note: string;
+  note?: string;
 }) {
   const [scene, setScene] = useState(false);
 
@@ -76,7 +76,7 @@ export function PersonaStory({
   return (
     <>
       {scene ? <Scene people={people} /> : <PersonaGrid people={people} />}
-      <p className={cn(SMALL, "pt-2 text-text-muted")}>{note}</p>
+      {note && <p className={cn(SMALL, "pt-2 text-text-muted")}>{note}</p>}
       <RoleChain nodes={nodes} down={down} up={up} />
     </>
   );

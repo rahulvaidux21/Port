@@ -32,6 +32,8 @@ import {
 } from "@/components/case-study/ux4g/sections";
 import { MoreCases } from "@/components/case-study/MoreCases";
 import { BackToWork } from "@/components/case-study/BackToWork";
+import { Later } from "@/components/Later";
+import { PageProgress } from "@/components/case-study/ux4g/motion";
 import { caseStudyDetails } from "@/lib/caseStudies";
 
 interface PageProps {
@@ -65,6 +67,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <div className="relative overflow-x-clip bg-paper">
+      <PageProgress />
       <Navbar />
       {/* Note: the Figma MCP reports `"opsz" 14` on every text node, but
           Figma lays the text out at DM Sans's default optical size — forcing
@@ -83,6 +86,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </Shell>
 
         <TitleBlock />
+
+        <Later>
 
         {/* §3 — the three chip groups are one section, 48px apart. */}
         <Shell className="flex flex-col gap-block pb-section">
@@ -261,8 +266,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <MoreCases />
 
         <ThankYou />
+        </Later>
       </main>
-      <Footer />
+      <Later>
+        <Footer />
+      </Later>
     </div>
   );
 }

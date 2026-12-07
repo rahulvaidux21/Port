@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
+import DeviceWalkthrough, { type WalkthroughScreen } from "./DeviceWalkthrough";
 import { notoSans } from "@/app/fonts/fonts";
 import { ArrowUpRight, BarChart3, ImageIcon, KeyRound, Settings2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -358,6 +359,7 @@ export function Hero({
   back,
   front,
   device,
+  screens,
 }: {
   leftLabel: string;
   rightLabel: string;
@@ -366,9 +368,11 @@ export function Hero({
   /** A finished device mockup (bezel included, transparent corners), drawn
       as-is rather than inside the Phone frame. */
   device: Shot & { width: number; height: number };
+  /** The flow that plays on the device's screen, in order. */
+  screens: WalkthroughScreen[];
 }) {
   return (
-    // Above the next section and unclipped, so the phone can zoom and turn
+    // Above the next section and unclipped, so the phone can drift and fade
     // out over it on the way out (Cine preset "hero").
     <Band className="relative z-10 overflow-visible pt-6 md:pt-8">
       <Shell>
@@ -391,17 +395,9 @@ export function Hero({
           </p>
           <div
             data-cine-media
-            className="sv-intro-up relative z-10 mx-auto -mt-[clamp(1.4rem,6vw,4.75rem)] h-[clamp(300px,52vw,560px)] w-[clamp(200px,29vw,330px)] overflow-hidden"
+            className="sv-intro-up relative z-10 mx-auto -mt-[clamp(1.4rem,6vw,4.75rem)] w-[clamp(200px,min(29vw,38vh),310px)]"
           >
-            <Image
-              src={device.src}
-              alt={device.alt}
-              width={device.width}
-              height={device.height}
-              priority
-              sizes="330px"
-              className="h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]"
-            />
+            <DeviceWalkthrough device={device} screens={screens} />
           </div>
           {/* Script discs flanking the phone — two of the 21 languages,
               drifting at different speeds as the page scrolls. */}
@@ -438,7 +434,7 @@ export function Hero({
         data-cine-word="r"
         className={cn(
           GIANT,
-          "sv-intro-r relative z-20 -mt-[clamp(1.5rem,5vw,4rem)] whitespace-nowrap pb-[0.06em] text-center text-[clamp(3.6rem,17vw,13.5rem)]"
+          "sv-intro-r relative z-20 -mt-[clamp(0.25rem,1vw,0.75rem)] whitespace-nowrap pb-[0.06em] text-center text-[clamp(3.6rem,17vw,13.5rem)]"
         )}
       >
         {front}
@@ -626,7 +622,7 @@ export function ContextScene({
           </div>
         </Plate>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {stats.map((st) => (
           <div
             key={st.label}
@@ -667,7 +663,7 @@ export function Inputs({
       <div data-cine-media>
         <FormWindow {...form} />
       </div>
-      <ol className={cn("mt-block grid grid-cols-1 border-l border-t md:grid-cols-3", DASHED)}>
+      <ol className={cn("mt-block grid grid-cols-1 border-l border-t md:grid-cols-2", DASHED)}>
         {items.map((it, i) => (
           <li
             key={it.title}
@@ -843,7 +839,8 @@ function GoalDoodle({ variant }: { variant: number }) {
     <svg
       aria-hidden
       viewBox="0 0 200 160"
-      className="pointer-events-none absolute bottom-0 right-0 h-[62%] w-auto opacity-80"
+      preserveAspectRatio="xMaxYMax meet"
+      className="pointer-events-none absolute -bottom-5 -right-5 h-[calc(100%+1.25rem)] w-[calc(100%-2rem)] opacity-80"
     >
       {variant === 0 && (
         <>
@@ -914,7 +911,7 @@ export function DesignGoals({
 }: {
   label: [string, string];
   headline: string;
-  caption: ReactNode;
+  caption?: ReactNode;
   /** The cost of one lost visit, step by step — drawn as a red chain. */
   chain?: { title: string; steps: { title: string; body: string }[] };
   hmw: { who: string; text: string }[];
@@ -994,7 +991,7 @@ export function DesignGoals({
                 scale={0.92}
                 duration={0.9}
                 className={cn(
-                  "relative flex aspect-[1/0.92] flex-col overflow-hidden rounded-[24px] p-5 md:rounded-[28px]",
+                  "relative flex h-full min-h-[250px] flex-col overflow-hidden rounded-[24px] p-5 md:rounded-[28px]",
                   GOAL_FILLS[i % 4]
                 )}
               >
@@ -1007,10 +1004,13 @@ export function DesignGoals({
                 <p className="relative z-10 mt-3 text-[clamp(1.2rem,1.8vw,1.5rem)] font-medium leading-[1.2] tracking-[-0.015em]">
                   {g.title}
                 </p>
-                <GoalDoodle variant={i % 4} />
-                <span className="relative z-10 mt-auto grid h-10 w-10 place-items-center rounded-[10px] bg-[#0c0c0d] text-white">
-                  {g.icon}
-                </span>
+                {/* The doodle only gets the space under the title, so it never crosses the words. */}
+                <div className="relative mt-4 flex min-h-[96px] flex-1 items-end">
+                  <GoalDoodle variant={i % 4} />
+                  <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[#0c0c0d] text-white">
+                    {g.icon}
+                  </span>
+                </div>
               </Reveal>
             </div>
           ))}
@@ -1313,7 +1313,7 @@ export function Wireframes({
   footnote,
 }: {
   headline: string;
-  caption: ReactNode;
+  caption?: ReactNode;
   frames: (Shot & { label: string })[];
   footnote: string;
 }) {
@@ -1629,7 +1629,7 @@ export function RoleDashboards({
     <>
       {hero && (
         <div data-cine-media className="mb-block">
-          <Plate {...hero} bg="#cdcfd0" className="aspect-[16/10]" />
+          <Plate {...hero} className="aspect-[16/10]" />
         </div>
       )}
       <Reveal y={50}>
@@ -1687,7 +1687,7 @@ export function Impact({
   devices,
 }: {
   title: string;
-  body: string;
+  body?: string;
   metrics: { value: string; label: string }[];
   /** Device scenes shown beneath the numbers: the product in use. */
   devices?: Scene[];
@@ -1762,7 +1762,7 @@ export function NextChapter({
 }: {
   headline: string;
   bubble?: { glyph: string; label: string };
-  items: [Annotation, Annotation, Annotation];
+  items: [Annotation, Annotation, Annotation?];
 }) {
   const col = (a: Annotation, i: number) => (
     <Reveal delay={0.1 + i * 0.12} y={24} className="flex max-w-[300px] flex-col gap-2">
@@ -1800,7 +1800,9 @@ export function NextChapter({
             </div>
           </Reveal>
           <div className="flex md:justify-end md:pr-[10%]">{col(items[1], 1)}</div>
+          {items[2] && (
           <div className="flex justify-center md:col-span-3">{col(items[2], 2)}</div>
+        )}
         </div>
       </Shell>
     </Band>

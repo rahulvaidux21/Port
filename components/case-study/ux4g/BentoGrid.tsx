@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Move } from "@/components/case-study/ux4g/motion";
 
 /** The UX4G case study's opening bento collage — Figma frame "Case study -
     UX4G design system 3.0 Light", node 2955:54160 (1320×683).
@@ -33,7 +34,7 @@ import Image from "next/image";
 export function BentoGrid() {
   return (
     <div style={{ containerType: "inline-size" }}>
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:relative md:block md:aspect-[1320/683]">
+      <Move fx="bento" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:relative md:block md:aspect-[1320/683]">
         {/* ── Tile 1 · title card ─────────────────────────────── */}
         <div className="relative flex aspect-[391/310] flex-col justify-start gap-[3.5cqw] overflow-hidden rounded-card bg-gradient-to-b from-cs-brand-from to-cs-brand-to p-5 sm:col-start-1 sm:row-start-1 md:absolute md:left-0 md:top-0 md:aspect-auto md:h-[45.388%] md:w-[29.621%] md:gap-[1.818cqw] md:p-[1.515cqw]">
           {/* 9.071px gap between the wordmark and "3.0". */}
@@ -162,7 +163,7 @@ export function BentoGrid() {
             </div>
           </div>
         </div>
-      </div>
+      </Move>
     </div>
   );
 }

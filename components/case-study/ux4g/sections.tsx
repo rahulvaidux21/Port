@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { Count, Move } from "@/components/case-study/ux4g/motion";
 import { CategoryBreakdown } from "@/components/case-study/ux4g/CategoryBreakdown";
 import { JourneyExplorer } from "@/components/case-study/ux4g/JourneyExplorer";
 import type {
@@ -135,7 +136,7 @@ export function Shell({ children, className }: { children: ReactNode; className?
 export function TitleBlock() {
   return (
     <Shell className="pb-section">
-      <div className="flex flex-col gap-4 pt-4">
+      <Move fx="mask" load className="flex flex-col gap-4 pt-4">
         <h1 className={cn(DISPLAY_XL, "font-sans text-cs-ink")}>
           Rebuilding India&apos;s National Design System
         </h1>
@@ -146,7 +147,8 @@ export function TitleBlock() {
           </span>{" "}
           for government digital services.
         </p>
-      </div>
+      </Move>
+      <Move fx="tilt" end="top 25%">
       <Image
         src="/case-studies/ux4g/hero-laptop.png"
         alt="The UX4G 3.0 documentation site shown on a laptop"
@@ -156,6 +158,7 @@ export function TitleBlock() {
         sizes="(min-width: 1360px) 1320px, 100vw"
         className="mt-block h-auto w-full"
       />
+      </Move>
     </Shell>
   );
 }
@@ -209,7 +212,7 @@ export function ChipGroup({
       <h2 className={cn(DISPLAY, LEADING_AUTO, "font-sans text-cs-ink")}>
         {title}
       </h2>
-      <ul className="flex flex-wrap items-center gap-3 md:gap-4">
+      <Move as="ul" fx="pop" end="top 65%" className="flex flex-wrap items-center gap-3 md:gap-4">
         {chips.map((chip) => (
           <li
             key={chip}
@@ -228,7 +231,7 @@ export function ChipGroup({
             {chip}
           </li>
         ))}
-      </ul>
+      </Move>
     </div>
   );
 }
@@ -268,7 +271,8 @@ export function TeamAndCollaboration({
             instead of stacked at the top over 360px of dead space. Below
             `md` the two stack, there is nothing to align to, and the list
             keeps its normal rhythm. */}
-        <ul
+        <Move fx="slide" select="li" className="md:flex md:flex-1 md:flex-col">
+<ul
           className={cn(
             TITLE_LEAD,
             "list-disc space-y-3 pl-6 font-sans text-cs-body marker:text-cs-body dark:marker:text-text-muted",
@@ -281,8 +285,9 @@ export function TeamAndCollaboration({
             </li>
           ))}
         </ul>
+</Move>
       </div>
-      <div className="flex flex-col gap-4 rounded-card bg-cs-panel p-5 md:w-[50.303%]">
+      <Move fx="rise" className="flex flex-col gap-4 rounded-card bg-cs-panel p-5 md:w-[50.303%]">
         {roles.map((role) => (
           <div key={role.label} className="flex flex-1 items-center justify-between gap-4 md:gap-6">
             <div className="flex flex-col gap-2">
@@ -318,7 +323,7 @@ export function TeamAndCollaboration({
             </div>
           </div>
         ))}
-      </div>
+      </Move>
     </div>
   );
 }
@@ -333,7 +338,7 @@ export function ChallengeBand({ items }: { items: string[] }) {
     <section className="bg-cs-plum py-section">
       <Shell className="flex flex-col gap-block">
         <h2 className={cn(DISPLAY, "leading-[1]", "font-sans text-white")}>The Challenge</h2>
-        <ul className="flex flex-wrap gap-3 md:gap-4">
+        <Move as="ul" fx="drop" className="flex flex-wrap gap-3 md:gap-4">
           {items.map((item) => (
             <li
               key={item}
@@ -349,7 +354,7 @@ export function ChallengeBand({ items }: { items: string[] }) {
               </p>
             </li>
           ))}
-        </ul>
+        </Move>
       </Shell>
     </section>
   );
@@ -367,7 +372,7 @@ export function ImpactBand({
       {/* The frame's top row is 388 + 511 + 372 with 24px gaps — 1319 of the
           1320 column. It only fits at the frame's own text metrics, which is
           why the opsz axis is left at its default (see the page component). */}
-      <ul className="flex flex-wrap gap-4 md:gap-6">
+      <Move as="ul" fx="rise" className="flex flex-wrap gap-4 md:gap-6">
         {items.map((item) => (
           <li
             key={item.value}
@@ -377,14 +382,14 @@ export function ImpactBand({
               <p className={cn(BODY, "font-sans font-medium text-cs-body")}>
                 {item.lead}
               </p>
-              <p className={cn(STAT, "font-sans text-cs-green")}>{item.value}</p>
+              <p className={cn(STAT, "font-sans text-cs-green")}><Count value={item.value} /></p>
               <p className="font-sans text-sm font-semibold leading-snug text-cs-green">
                 {item.caption}
               </p>
             </div>
           </li>
         ))}
-      </ul>
+      </Move>
     </Shell>
   );
 }
@@ -483,7 +488,7 @@ export function DesignTimeline() {
           bars to unreadable widths on tablet. At >=1180 the 1120 column
           exceeds the minimum, so no scrollbar appears. */}
       <div className="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
-        <div className="relative h-[300px] w-full min-w-[1040px]">
+        <Move fx="wipe" select="[data-m]" end="top 15%" className="relative h-[300px] w-full min-w-[1040px]">
           {TIMELINE_MONTHS.map((month, i) => (
             // Figma gives each label a 170px box, which on the last column
             // would push 6.8% past the board's right edge and reintroduce a
@@ -506,6 +511,7 @@ export function DesignTimeline() {
           {TIMELINE_TASKS.map((task, i) => (
             <div
               key={i}
+              data-m
               className="absolute flex items-center overflow-hidden rounded-lg p-2"
               style={{
                 left: pct(task.left),
@@ -519,7 +525,7 @@ export function DesignTimeline() {
               </p>
             </div>
           ))}
-        </div>
+        </Move>
       </div>
     </div>
   );
@@ -586,7 +592,7 @@ export function AuditSection() {
             the frame — these are annotated screenshots, not cards, and the
             radius token would have rounded them and stepped the gap to 20 on
             a phone. */}
-        <div className="flex flex-col gap-6">
+        <Move fx="iris" solo className="flex flex-col gap-6">
           {AUDIT_EXHIBITS.map((ex) => (
             <Image
               key={ex.src}
@@ -598,7 +604,7 @@ export function AuditSection() {
               className="h-auto w-full"
             />
           ))}
-        </div>
+        </Move>
       </Shell>
     </section>
   );
@@ -613,10 +619,10 @@ export function PartOpener({ content }: { content: PartOpenerContent }) {
     // rather than as the chapter's own ground. The kit shot inside keeps its
     // own radius.
     <div className="grid grid-cols-1 overflow-hidden md:grid-cols-2">
-      <div className="flex flex-col justify-center gap-4 bg-paper py-8 md:py-12 md:pr-8">
+      <Move fx="mask" className="flex flex-col justify-center gap-4 bg-paper py-8 md:py-12 md:pr-8">
         <Eyebrow className="text-cs-violet">{part}</Eyebrow>
         <p className={cn(PART_TITLE, "font-sans text-text-primary")}>{title}</p>
-      </div>
+      </Move>
       {/* Node 3022:32451 — the kit shot is now wider than its own cell and
           fills it left to right, so the tint shows only as a band above and
           below the plate. Those two bands are baked into the export at the
@@ -625,7 +631,8 @@ export function PartOpener({ content }: { content: PartOpenerContent }) {
           padding and no radius on the tinted variant — either one would put
           a visible edge back. Parts 3 and 4 sit on paper and keep the
           frame's padding. */}
-      <div
+      <Move
+        fx="side"
         className={cn(
           "flex items-center justify-center overflow-hidden",
           !tint && "p-6 md:p-[3vw]"
@@ -640,7 +647,7 @@ export function PartOpener({ content }: { content: PartOpenerContent }) {
           sizes="(min-width: 1024px) 660px, 100vw"
           className="h-auto w-full"
         />
-      </div>
+      </Move>
     </div>
   );
 }
@@ -653,11 +660,11 @@ export function PartOpener({ content }: { content: PartOpenerContent }) {
     ("components (Including patterns)" is held to 291 of the 1320 column). */
 export function BigStats({ stats }: { stats: BigStat[] }) {
   return (
-    <div className="flex flex-col items-center gap-10 text-center sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+    <Move fx="rise" className="flex flex-col items-center gap-10 text-center sm:flex-row sm:items-start sm:justify-between sm:gap-6">
       {stats.map((s) => (
         <div key={s.label} className="flex flex-col items-center">
           <p className={cn(STAT_NUM, "font-sans text-cs-violet")}>
-            {s.value}
+            <Count value={s.value} />
           </p>
           <p
             className={cn(PROSE_TEXT, "font-sans text-cs-body")}
@@ -667,7 +674,7 @@ export function BigStats({ stats }: { stats: BigStat[] }) {
           </p>
         </div>
       ))}
-    </div>
+    </Move>
   );
 }
 
@@ -683,7 +690,7 @@ export function ContentBlockView({
   prefix?: string;
 }) {
   return (
-    <div className="flex flex-col gap-6">
+    <Move fx="rise" solo select=":scope > h3, :scope > p, :scope > ul" end="top 76%" className="flex flex-col gap-6">
       {block.title && (
         <h3 className={cn(BLOCK_TITLE, "font-sans text-text-primary")}>
           {block.noPrefix ? "" : prefix}
@@ -700,7 +707,9 @@ export function ContentBlockView({
         img.bleed ? (
           <BleedFigure key={img.src} {...img} bleed={img.bleed} />
         ) : (
-          <Figure key={img.src} {...img} frame />
+          <Move key={img.src} fx="grow">
+            <Figure {...img} frame />
+          </Move>
         )
       )}
       {block.outro?.map((p, i) => (
@@ -709,7 +718,7 @@ export function ContentBlockView({
         </p>
       ))}
       {block.outroBullets && <BlockBullets items={block.outroBullets} />}
-    </div>
+    </Move>
   );
 }
 
@@ -815,6 +824,7 @@ function BaselineCard({
 }) {
   return (
     <div
+      data-last={tone === "alert" ? "" : undefined}
       className={cn(
         // 304px tall on a 24px radius with 32px of padding, exactly as the
         // frame draws it. min-height is a floor, not the height — the card is
@@ -829,7 +839,7 @@ function BaselineCard({
           tone === "alert" ? "text-white" : "text-white/70"
         )}
       >
-        {value}
+        <Count value={value} />
       </p>
       <div className="flex flex-col gap-2">
         {description && (
@@ -874,7 +884,7 @@ export function WhyNobodyUsedIt() {
           Semantic Tokens card pushed its own boundary up and the middle
           column's seam sat ~17px off the other two. Two 1fr rows give the
           whole board one shared seam and six identical cards. */}
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:grid-rows-2">
+      <Move fx="flip" end="top 20%" className="grid grid-cols-1 gap-2 md:grid-cols-3 md:grid-rows-2">
         <BaselineCard value="34" label="COMPONENTS" />
         <div className="relative flex min-h-[280px] items-center overflow-hidden rounded-card">
           <Image
@@ -904,11 +914,11 @@ export function WhyNobodyUsedIt() {
           tone="alert"
         />
         <BaselineCard value="0" label="Service Patterns" />
-      </div>
+      </Move>
 
       {/* "Lastly" — the consequence, shown rather than argued: four live
           government apps that all look like different systems. */}
-      <div className="flex flex-col items-center gap-8 overflow-hidden rounded-card bg-cs-slate px-6 pt-10 md:px-8 md:pt-12">
+      <Move fx="rise" className="flex flex-col items-center gap-8 overflow-hidden rounded-card bg-cs-slate px-6 pt-10 md:px-8 md:pt-12">
         <div className="flex flex-col items-center gap-2 text-center">
           <p className="font-sans text-[clamp(1.5rem,2.78vw,2.5rem)] font-medium text-white">
             Lastly
@@ -925,7 +935,7 @@ export function WhyNobodyUsedIt() {
           sizes="(min-width: 1360px) 1258px, 100vw"
           className="h-auto w-full"
         />
-      </div>
+      </Move>
     </Shell>
   );
 }
@@ -963,7 +973,7 @@ export function HowWeRebuiltIt() {
             Figma leaves the photo unscrimmed; the cards are solid white with
             a heavy shadow and carry themselves against it. */}
         <div className="mt-4">
-          <div className="overflow-hidden rounded-card">
+          <Move fx="grow" className="overflow-hidden rounded-card">
             <Image
               src="/case-studies/ux4g/rebuilt-hero.jpg"
               alt="Government service teams building with the UX4G design system"
@@ -972,7 +982,7 @@ export function HowWeRebuiltIt() {
               sizes="(min-width: 1360px) 1320px, 100vw"
               className="h-auto w-full"
             />
-          </div>
+          </Move>
 
           {/* On the 1320px board the row spans x 75 → 1245 (1170 wide, 30px
               gutters) and the first card's top sits 286px above the photo's
@@ -980,7 +990,7 @@ export function HowWeRebuiltIt() {
               tracks the photo as it scales — the photo's height is a fixed
               ratio of that same width. Below `lg` the cards drop back under
               the photo, where three 230px cards over a photo would not read. */}
-          <div className="relative mx-auto grid grid-cols-1 gap-6 md:-mt-[21.667%] md:w-[88.636%] md:grid-cols-3 md:items-start md:gap-x-[2.564%]">
+          <Move fx="rise" end="top 40%" className="relative mx-auto grid grid-cols-1 gap-6 md:-mt-[21.667%] md:w-[88.636%] md:grid-cols-3 md:items-start md:gap-x-[2.564%]">
             {phases.map((p) => (
               <div
                 key={p.n}
@@ -1016,7 +1026,7 @@ export function HowWeRebuiltIt() {
                 </p>
               </div>
             ))}
-          </div>
+          </Move>
         </div>
       </Shell>
     </section>
@@ -1034,13 +1044,13 @@ export function SectionHeading({
   accent?: string;
 }) {
   return (
-    <div className="flex flex-col gap-4">
+    <Move fx="mask" className="flex flex-col gap-4">
       <Eyebrow className="text-cs-body">{eyebrow}</Eyebrow>
       <h2 className={cn(DISPLAY, LEADING_AUTO, "font-sans text-text-primary")}>
         {title}
         {accent && <span className="text-cs-violet"> {accent}</span>}
       </h2>
-    </div>
+    </Move>
   );
 }
 
@@ -1078,7 +1088,7 @@ export function JourneyModel({ journeys }: { journeys: ServiceJourney[] }) {
         <h3 className={cn(BODY, "font-sans font-semibold text-cs-ink")}>
           And five steps keep coming back
         </h3>
-        <ul className="flex flex-col gap-2">
+        <Move as="ul" fx="fill" select="[data-m]" className="flex flex-col gap-2">
           {JOURNEY_STEPS.map((step) => {
             const n = journeys.filter((j) => j.steps.includes(step.id)).length;
             return (
@@ -1092,6 +1102,7 @@ export function JourneyModel({ journeys }: { journeys: ServiceJourney[] }) {
                   aria-hidden
                 >
                   <span
+                    data-m
                     className="block h-full rounded-full bg-cs-violet"
                     style={{ width: `${(n / total) * 100}%` }}
                   />
@@ -1102,7 +1113,7 @@ export function JourneyModel({ journeys }: { journeys: ServiceJourney[] }) {
               </li>
             );
           })}
-        </ul>
+        </Move>
       </div>
     </div>
   );
@@ -1154,7 +1165,7 @@ export function PatternModel({
 }) {
   return (
     <div className="flex flex-col gap-8">
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <Move fx="wipe" className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-2 rounded-card border border-cs-red-border bg-cs-red-surface p-5">
           <span className="font-sans text-sm font-semibold uppercase tracking-wide text-cs-red-ink">
             Before
@@ -1167,7 +1178,7 @@ export function PatternModel({
           </span>
           <p className={cn(BODY, "font-sans text-cs-ink")}>{contrast.after}</p>
         </div>
-      </div>
+      </Move>
 
       <div className="flex flex-col gap-3">
         <h3 className={cn(BODY, "font-sans font-semibold text-cs-ink")}>
@@ -1175,7 +1186,7 @@ export function PatternModel({
         </h3>
         {/* The count spells out its unit. As a bare number next to a group
             name it read as a rank or an index, not "how many patterns". */}
-        <ul className="flex flex-wrap gap-2">
+        <Move as="ul" fx="pop" end="top 60%" className="flex flex-wrap gap-2">
           {groups.map((g) => (
             <li
               key={g.name}
@@ -1188,7 +1199,7 @@ export function PatternModel({
               </span>
             </li>
           ))}
-        </ul>
+        </Move>
       </div>
     </div>
   );
@@ -1227,7 +1238,8 @@ export function GatheringInsights() {
           className="hidden h-8 w-auto dark:block md:h-[38px]"
         />
       </div>
-      <div className="mt-4 overflow-hidden rounded-card bg-cs-slate p-4 md:p-[1.4vw]">
+      <Move fx="swing">
+<div className="mt-4 overflow-hidden rounded-card bg-cs-slate p-4 md:p-[1.4vw]">
         {/* 1262 tall — the same PLATE_MAX_H cap the Figure plates get. */}
         <Image
           src="/case-studies/ux4g/survey-graphs.jpg"
@@ -1238,6 +1250,7 @@ export function GatheringInsights() {
           className="mx-auto h-auto max-h-[640px] w-auto rounded-plate"
         />
       </div>
+</Move>
     </Shell>
   );
 }
@@ -1292,7 +1305,7 @@ export function SolutionDivider() {
   const opsz14 = { fontVariationSettings: '"opsz" 14' } as const;
   return (
     <div style={{ containerType: "inline-size" }}>
-      <div className="relative h-[1.77em] text-[18.34cqw] md:h-[1.42em]">
+      <Move fx="converge" end="top 30%" className="relative h-[1.77em] text-[18.34cqw] md:h-[1.42em]">
         <p
           className={cn(word, "top-0 text-transparent tracking-[-0.00936em]", leading)}
           // The frame draws this at 8% opacity, not a fixed grey. 8% of the
@@ -1308,7 +1321,7 @@ export function SolutionDivider() {
         >
           The Solution
         </p>
-      </div>
+      </Move>
     </div>
   );
 }
@@ -1332,7 +1345,7 @@ export function FoundationsOpener() {
     <>
       {/* Below lg the collage can't hold — the blue panel's notch is cut for
           a 1320-wide board — so it degrades to a plain stack. */}
-      <div className="relative flex flex-col gap-6 bg-paper md:hidden">
+      <Move fx="rise" solo className="relative flex flex-col gap-6 bg-paper md:hidden">
         <div className="flex flex-col gap-4">
           <Eyebrow className="text-cs-violet">Part 1</Eyebrow>
           <p className="font-sans text-[2.5rem] font-bold leading-[1.306] text-cs-ink">
@@ -1357,7 +1370,7 @@ export function FoundationsOpener() {
           <p className="font-sans text-lg font-medium leading-relaxed text-white">{quote}</p>
           <p className="mt-6 font-sans text-3xl font-medium text-white">Redefined System</p>
         </div>
-      </div>
+      </Move>
 
       {/* Node 2944:48980 — a 1320×1402 board of four quadrants (660×628 top,
           660×774 bottom) with one blue shape laid over the lower half. That
@@ -1367,7 +1380,9 @@ export function FoundationsOpener() {
           rather than sitting inside it. The hole's outline is too irregular
           for border-radius, so the shape ships as the exported path itself
           and is laid over the quadrants. */}
-      <div
+      <Move
+        fx="assemble"
+        end="top 5%"
         // bg-paper matters: the divider's solid word runs on underneath this
         // block, and the top-right photo hides it on that side. Without an
         // opaque fill the left half stayed transparent and the blue showed
@@ -1432,7 +1447,7 @@ export function FoundationsOpener() {
         <p className="absolute left-[10.379%] top-[85.257%] font-sans text-[5.455cqw] font-medium leading-[1.306] text-white">
           Redefined System
         </p>
-      </div>
+      </Move>
     </>
   );
 }
@@ -1464,7 +1479,7 @@ export function ReleaseStatus({ block }: { block: ReleaseBlock }) {
         <Prose>{block.lead}</Prose>
       </div>
 
-      <ol className="flex flex-col gap-8">
+      <Move as="ol" fx="slide" solo className="flex flex-col gap-8">
         {block.states.map((st) => (
           <li key={st.title} className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -1485,7 +1500,7 @@ export function ReleaseStatus({ block }: { block: ReleaseBlock }) {
             ))}
           </li>
         ))}
-      </ol>
+      </Move>
 
       {/* The two places a reader can go and check the claim for themselves.
           Both open in a new tab — losing the case study to an outbound click
@@ -1606,7 +1621,7 @@ export function TradeOffs({ block }: { block: TradeOffBlock }) {
             shorter body falls as whitespace above the rule rather than
             shifting it. Below `md` there is one card per row and nothing to
             align to, so the card stays a plain flex column. */}
-        <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+        <Move as="ol" fx="flip" solo className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
           {block.items.map((t, i) => (
             <li
               key={t.question}
@@ -1641,7 +1656,7 @@ export function TradeOffs({ block }: { block: TradeOffBlock }) {
               </div>
             </li>
           ))}
-        </ol>
+        </Move>
       </Shell>
     </section>
   );
@@ -1651,12 +1666,14 @@ export function TradeOffs({ block }: { block: TradeOffBlock }) {
 export function ThankYou() {
   return (
     <Shell className="flex flex-col items-center gap-element pb-section text-center">
+<Move fx="settle" end="top 60%" className="flex flex-col items-center gap-element">
       <p className="font-sans text-[clamp(2.5rem,7.778vw,7rem)] font-extrabold leading-none tracking-[-1.2px] text-cs-blue">
         Thank you
       </p>
       <p className="font-sans text-[clamp(1rem,1.528vw,1.375rem)] font-medium text-text-primary opacity-80">
         Feel free to share your feedback :)
       </p>
-    </Shell>
+    </Move>
+</Shell>
   );
 }
